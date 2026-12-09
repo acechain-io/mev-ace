@@ -1,0 +1,23 @@
+[package]
+name = "mev-ace-crypto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Default Hasher and Signer implementations for mev-ace-core"
+
+[dependencies]
+mev-ace-core = { workspace = true }
+sha2 = { version = "0.10", default-features = false, optional = true }
+blake3 = { version = "1", default-features = false, optional = true }
+ed25519-dalek = { version = "2", default-features = false, features = ["rand_core"], optional = true }
+fips204 = { version = "0.4", default-features = false, features = ["ml-dsa-44", "default-rng"], optional = true }
+
+[features]
+default = ["sha256", "ed25519"]
+sha256 = ["dep:sha2"]
+blake3 = ["dep:blake3"]
+ed25519 = ["dep:ed25519-dalek"]
+ml-dsa = ["dep:fips204"]

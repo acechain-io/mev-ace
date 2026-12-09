@@ -1,0 +1,19 @@
+[package]
+name = "mev-ace-toy-chain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Minimal end-to-end demo chain that integrates mev-ace-core"
+publish = false
+
+[[bin]]
+name = "toy-chain"
+path = "src/main.rs"
+
+[dependencies]
+mev-ace-core = { workspace = true }
+mev-ace-crypto = { workspace = true }
+mev-ace-testkit = { workspace = true }

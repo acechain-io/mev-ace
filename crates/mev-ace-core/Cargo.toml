@@ -1,0 +1,15 @@
+[package]
+name = "mev-ace-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Chain-agnostic core for MEV-ACE: traits, state machine, and protocol logic"
+
+[dependencies]
+thiserror = { workspace = true }
+
+[features]
+default = []

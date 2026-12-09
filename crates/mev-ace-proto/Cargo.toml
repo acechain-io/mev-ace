@@ -1,0 +1,29 @@
+[package]
+name = "mev-ace-proto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Protobuf wire schemas for the MEV-ACE protocol"
+
+[dependencies]
+prost = "0.13"
+mev-ace-core = { workspace = true, optional = true }
+thiserror = { workspace = true, optional = true }
+
+[build-dependencies]
+prost-build = "0.13"
+protoc-bin-vendored = "3"
+
+[dev-dependencies]
+mev-ace-core = { workspace = true }
+
+[features]
+default = []
+# Expose `convert::*` helpers that translate wire-format v1 messages into
+# the native types in `mev-ace-core`. Enable this on the host chain's
+# ingress path so that gossip bytes can flow directly into the core
+# state machine and omission verifier.
+convert = ["dep:mev-ace-core", "dep:thiserror"]

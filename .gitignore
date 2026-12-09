@@ -1,0 +1,23 @@
+# Cargo
+/target
+**/target
+# Cargo.lock is committed (the workspace contains the toy-chain binary and we
+# want reproducible CI). Remove this comment if you switch to library-only.
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated protobuf code (if produced as files rather than via build.rs OUT_DIR)
+**/generated/
+
+# Local secrets / configs
+.env
+.env.local

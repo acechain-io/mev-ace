@@ -1,0 +1,19 @@
+[package]
+name = "mev-ace-acegf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "ACE-GF wallet binding for MEV-ACE context-isolated ML-DSA authentication keys"
+
+[dependencies]
+mev-ace-core = { workspace = true }
+mev-ace-crypto = { workspace = true, features = ["sha256", "ml-dsa"] }
+ace-gf = { git = "https://github.com/acechain-io/acegf-wallet.git", rev = "a4725a241bcde4e701363b309f8ce418eefda7ce" }
+
+[dev-dependencies]
+# The canonical test wallet is sealed under the kdf-dev Argon2 profile.
+ace-gf = { git = "https://github.com/acechain-io/acegf-wallet.git", rev = "a4725a241bcde4e701363b309f8ce418eefda7ce", features = ["kdf-dev"] }
+hex = "0.4"

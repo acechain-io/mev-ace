@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mev-ace-core",
+    "crates/mev-ace-crypto",
+    "crates/mev-ace-acegf",
+    "crates/mev-ace-proto",
+    "crates/mev-ace-testkit",
+    "examples/toy-chain",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.81"
+authors = ["Jason Wang <jason@acechain.io>"]
+repository = "https://github.com/acechain-io/mev-ace"
+description = "Identity-authenticated fair-ordering protocol for proposer-controlled MEV mitigation"
+license = "BUSL-1.1"
+
+[workspace.dependencies]
+# Internal crates
+mev-ace-core = { path = "crates/mev-ace-core", default-features = false }
+mev-ace-crypto = { path = "crates/mev-ace-crypto", default-features = false }
+mev-ace-proto = { path = "crates/mev-ace-proto", default-features = false }
+mev-ace-testkit = { path = "crates/mev-ace-testkit", default-features = false }
+
+# Shared external dependencies (added on demand by member crates)
+thiserror = "2"
+bytes = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
